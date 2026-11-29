@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한글 Hangeul House — อักษรเกาหลี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Thai:wght@400;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            kr: ['"Noto Sans KR"', 'sans-serif'],
+            thai: ['"Noto Sans Thai"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans Thai', 'Noto Sans KR', sans-serif; background: #EEEAE4; overflow-x: hidden; }
+
+    /* ── Animations ── */
+    @keyframes float  { 0%,100%{ transform: translateY(0) }   50%{ transform: translateY(-10px) } }
+    @keyframes floatB { 0%,100%{ transform: translateY(0) }   50%{ transform: translateY(-6px)  } }
+    @keyframes spin   { from{ transform: rotate(0deg) }        to{   transform: rotate(360deg)  } }
+    @keyframes twinkle{ 0%,100%{ opacity:1; transform:scale(1) rotate(0deg) }
+                        50%     { opacity:.4; transform:scale(.75) rotate(20deg) } }
+    @keyframes fadeUp { from{ opacity:0; transform:translateY(32px) }
+                        to  { opacity:1; transform:translateY(0)    } }
+
+    .float  { animation: float  3.5s ease-in-out infinite; }
+    .floatB { animation: floatB 4s   ease-in-out infinite; }
+    .star   { display:inline-block; animation: twinkle 2.5s ease-in-out infinite; }
+    .star2  { display:inline-block; animation: twinkle 2.5s ease-in-out infinite; animation-delay:.4s; }
+    .spin-slow { display:inline-block; animation: spin 8s linear infinite; }
+
+    /* scroll reveal */
+    .reveal { opacity:0; transform:translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* hover effects */
+    .card-hover { transition: transform .2s ease, box-shadow .2s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.13); }
+
+    /* blob */
+    .blob { position:absolute; border-radius:50%; pointer-events:none; }
+
+    /* wave */
+    .wave-wrap { position:relative; width:100%; overflow:hidden; }
+
+    /* font shortcuts */
+    .kr  { font-family: 'Noto Sans KR', sans-serif; }
+    .thai{ font-family: 'Noto Sans Thai', sans-serif; }
+
+    /* sticky top bar */
+    .top-bar { position: sticky; top: 0; z-index: 50; display: flex; height: 12px; }
+    .top-bar span { flex: 1; }
+
+    /* section heading */
+    .sec-heading { font-size: clamp(1.6rem,4vw,2.3rem); font-weight: 900; text-align: center; margin-bottom: .75rem; }
+
+    /* member grid */
+    .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1.25rem; }
+
+    /* consonant grid */
+    .con-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: .75rem; }
+    @media(max-width:640px){ .con-grid{ grid-template-columns:repeat(4,1fr); } }
+
+    /* vowel grid */
+    .vow-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: .75rem; }
+    @media(max-width:640px){ .vow-grid{ grid-template-columns:repeat(4,1fr); } }
+
+    /* syllable grid */
+    .syl-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; }
+    @media(max-width:640px){ .syl-grid{ grid-template-columns:repeat(2,1fr); } }
+
+    /* timeline */
+    .tl-line { width:2px; background:#4C2E9E; min-height:40px; flex:1; margin:.25rem 0; }
+
+    /* common ground grid */
+    .cg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+    @media(max-width:640px){ .cg-grid{ grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ── Top rainbow bar ── -->
+<div class="top-bar">
+  <span style="background:#2D1B69"></span>
+  <span style="background:#4C2E9E"></span>
+  <span style="background:#7C3AED"></span>
+  <span style="background:#A78BFA"></span>
+  <span style="background:#DDD6FE"></span>
+  <span style="background:#EDE9FE"></span>
+</div>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section style="background:#EEEAE4; position:relative; overflow:hidden;">
+  <!-- floating blobs -->
+  <div class="blob float"  style="width:120px;height:120px;background:#C4B5FD66;top:40px;left:5%;animation-delay:0s;"></div>
+  <div class="blob floatB" style="width:60px;height:60px;background:#7C3AED66;top:180px;right:8%;animation-delay:1s;"></div>
+  <div class="blob floatB" style="width:40px;height:40px;background:#DDD6FE99;bottom:60px;left:20%;animation-delay:.6s;"></div>
+
+  <div class="reveal" style="max-width:1000px;margin:0 auto;padding:5rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+
+    <!-- 한글 big type -->
+    <div style="user-select:none;">
+      <div class="kr" style="font-size:clamp(6rem,13vw,10rem);font-weight:900;line-height:1;color:#2D1B69;">한</div>
+      <div style="position:relative;display:inline-block;">
+        <div class="kr" style="font-size:clamp(6rem,13vw,10rem);font-weight:900;line-height:1;color:#2D1B69;">글</div>
+        <!-- stripe overlay -->
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding-left:2rem;pointer-events:none;">
+          <div style="height:1.4rem;width:55%;background:#7C3AED;border-radius:3px;opacity:.85;"></div>
+          <div style="height:1.4rem;width:55%;background:#A78BFA;border-radius:3px;opacity:.85;"></div>
+          <div style="height:1.4rem;width:55%;background:#7C3AED;border-radius:3px;opacity:.85;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right text -->
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <p style="font-size:.7rem;color:#A78BFA;letter-spacing:.15em;text-transform:uppercase;font-weight:700;">
+        훈민정음 · สร้าง 1443 / ประกาศใช้ 1446
+      </p>
+      <p style="color:#374151;line-height:1.75;">
+        อักษรเกาหลีที่ถูกออกแบบขึ้นโดยพระเจ้าเซจงมหาราช ไม่ได้วิวัฒนาการมาเอง
+        พยัญชนะเลียนรูปปากและลิ้นขณะออกเสียง สระสร้างจากฟ้า ดิน และคน
+      </p>
+      <div style="border-left:4px solid #7C3AED;padding-left:1.25rem;">
+        <p class="kr" style="font-size:1.5rem;font-weight:700;color:#3B1A8A;margin-bottom:.5rem;">나랏말ᄊᆞ미 듕귀에 달아</p>
+        <p style="font-size:.85rem;color:#6B7280;font-style:italic;">
+          "ภาษาของประเทศเราต่างจากจีน..." คำนำของหุนมินจองอึม
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- wave bottom -->
+  <div class="wave-wrap" style="height:72px;background:#9E7EC8;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#EEEAE4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ HANGEUL HOUSE ══════════════════════════════ -->
+<section style="background:#9E7EC8;position:relative;">
+  <span class="star"  style="position:absolute;top:16px;left:40px;color:#FCD34D;font-size:1.4rem;">✦</span>
+  <span class="star2" style="position:absolute;top:24px;right:60px;color:#FCD34D;font-size:1.1rem;">✶</span>
+
+  <div class="reveal" style="max-width:900px;margin:0 auto;padding:5rem 1.5rem;text-align:center;">
+    <h2 class="sec-heading" style="color:#fff;">
+      <span class="spin-slow">✦</span> 🌈 HANGEUL HOUSE — 한글 <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="color:#F3E8FF;font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Different Colors, Same Home.</p>
+    <p style="color:#DDD6FE;margin-bottom:2rem;">ต่างคน ต่างสีสัน แต่เป็นบ้านเดียวกัน</p>
+
+    <div style="background:#fff;border-radius:1.5rem;padding:2rem;max-width:640px;margin:0 auto;text-align:left;box-shadow:0 4px 20px rgba(0,0,0,.12);">
+      <p style="font-size:.7rem;font-weight:700;color:#A78BFA;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;">Our Vibe</p>
+      <p style="color:#374151;line-height:1.8;font-size:.9rem;">
+        จากที่อ่านเรซูโม้ของทุกคน เราว่าสไตล์บ้านเราค่อนข้างเป็น
+        <strong style="color:#6D28D9;">Chill, Playful &amp; Supportive</strong>
+        ชอบความเป็นกันเอง ไม่ตึงเกินไป เปิดใจรับฟังกัน
+        อยากเรียนรู้จากเพื่อนต่างสาย และอยากสนิทกันต่อแม้จบค่ายแล้ว 🏡
+      </p>
+    </div>
+  </div>
+
+  <div class="wave-wrap" style="height:72px;background:#EEEAE4;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#9E7EC8"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ VOWELS 천지인 ══════════════════════════════ -->
+<section style="background:#EEEAE4;">
+  <div class="reveal" style="max-width:1000px;margin:0 auto;padding:5rem 1.5rem;">
+    <h2 class="sec-heading" style="color:#1F2937;">
+      <span class="spin-slow">✦</span> สระ ฟ้า · ดิน · คน <span style="color:#9333EA;">(천지인)</span> <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#6B7280;font-size:.85rem;margin-bottom:3rem;">
+      สระทั้งหมดประกอบจากเส้นพื้นฐานสามแบบนี้ เช่น
+      <code style="color:#7C3AED;font-weight:700;">|+·=ㅏ</code> และ <code style="color:#7C3AED;font-weight:700;">·+—=ㅗ</code>
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+
+      <!-- จ ฟ้า -->
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:2rem;border:1px solid #E9D5FF;box-shadow:0 2px 8px rgba(0,0,0,.06);">
+        <div style="height:3rem;display:flex;align-items:center;margin-bottom:1rem;">
+          <span style="font-size:1.8rem;font-weight:900;color:#7C3AED;">•</span>
+        </div>
+        <p style="font-weight:700;color:#3B1A8A;">จ ฟ้า (天)</p>
+        <p style="font-size:.8rem;color:#9E7EC8;margin-top:.25rem;">จุดกลม แทนดวงอาทิตย์</p>
+      </div>
+
+      <!-- จ ดิน -->
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:2rem;border:1px solid #E9D5FF;box-shadow:0 2px 8px rgba(0,0,0,.06);">
+        <div style="height:3rem;display:flex;align-items:center;margin-bottom:1rem;">
+          <div style="width:3.5rem;height:.75rem;background:#9E7EC8;border-radius:3px;"></div>
+        </div>
+        <p style="font-weight:700;color:#3B1A8A;">지 ดิน (地)</p>
+        <p style="font-size:.8rem;color:#9E7EC8;margin-top:.25rem;">เส้นนอน แทนพื้นโลกที่ราบเรียบ</p>
+      </div>
+
+      <!-- อิน คน -->
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:2rem;border:1px solid #E9D5FF;box-shadow:0 2px 8px rgba(0,0,0,.06);">
+        <div style="height:3rem;display:flex;align-items:center;margin-bottom:1rem;">
+          <div style="width:.75rem;height:2.5rem;background:#2D1B69;border-radius:3px;"></div>
+        </div>
+        <p style="font-weight:700;color:#3B1A8A;">인 คน (人)</p>
+        <p style="font-size:.8rem;color:#9E7EC8;margin-top:.25rem;">เส้นตั้ง แทนคนยืนตรง</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ MEMBERS ══════════════════════════════ -->
+<section style="background:#F5F0FF;">
+  <div style="height:72px;background:#F5F0FF;position:relative;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#EEEAE4"/>
+    </svg>
+  </div>
+
+  <div class="reveal" style="max-width:1100px;margin:0 auto;padding:1rem 1.5rem 5rem;">
+    <h2 class="sec-heading" style="color:#1F2937;margin-bottom:.75rem;">
+      <span class="spin-slow">✦</span> Meet Hangeul — สมาชิก 8 คน 4 สาขา <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#6B7280;font-size:.85rem;margin-bottom:2.5rem;">แต่ละคนมีอักษรประจำตัวที่สะท้อกตัวตน</p>
+
+    <div class="member-grid" id="member-grid"></div>
+  </div>
+
+  <div class="wave-wrap" style="height:72px;background:#2D1B69;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#F5F0FF"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ CONSONANTS (mother 5) ══════════════════════════════ -->
+<section style="background:#2D1B69;">
+  <div class="reveal" style="max-width:1000px;margin:0 auto;padding:5rem 1.5rem;">
+    <h2 class="sec-heading" style="color:#fff;">
+      <span class="spin-slow">✦</span> พยัญชนะแม่ห้าตัว เลียนรูปอวัยวะออกเสียง <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#C4B5FD;font-size:.85rem;margin-bottom:3rem;">
+      พยัญชนะที่เหลือได้จากการเติมขีดให้หัวตัวนี้ เช่น
+      <span class="kr" style="color:#EDE9FE;">ㄱ→ㅋ, ㄴ→ㄷ→ㄹ, ㅅ→ㅈ→ㅊ</span>
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;">
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;text-align:left;">
+        <div class="kr" style="font-size:3rem;font-weight:900;color:#2D1B69;margin-bottom:.5rem;">ㄱ</div>
+        <p style="font-weight:700;font-size:.9rem;color:#1F2937;">อาง</p>
+        <p style="font-size:.75rem;color:#6B7280;">เสียงเพดานอ่อน</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;">
+        <div class="kr" style="font-size:3rem;font-weight:900;color:#5F27CD;margin-bottom:.5rem;">ㄴ</div>
+        <p style="font-weight:700;font-size:.9rem;color:#1F2937;">นีอิน</p>
+        <p style="font-size:.75rem;color:#6B7280;">เสียงปุ่มเหงือก</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;">
+        <div class="kr" style="font-size:3rem;font-weight:900;color:#9E7EC8;margin-bottom:.5rem;">ㅁ</div>
+        <p style="font-weight:700;font-size:.9rem;color:#1F2937;">มีอึม</p>
+        <p style="font-size:.75rem;color:#6B7280;">เสียงริมฝีปาก</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;">
+        <div class="kr" style="font-size:3rem;font-weight:900;color:#1a1a2e;margin-bottom:.5rem;">ㅅ</div>
+        <p style="font-weight:700;font-size:.9rem;color:#1F2937;">ชีอึม</p>
+        <p style="font-size:.75rem;color:#6B7280;">เสียงฟัน</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;">
+        <div class="kr" style="font-size:3rem;font-weight:900;color:#4C2E9E;margin-bottom:.5rem;">ㅇ</div>
+        <p style="font-weight:700;font-size:.9rem;color:#1F2937;">อีอึง</p>
+        <p style="font-size:.75rem;color:#6B7280;">เสียงคอ</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wave-wrap" style="height:72px;background:#EEEAE4;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#2D1B69"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SYLLABLE BLOCK ══════════════════════════════ -->
+<section style="background:#EEEAE4;">
+  <div class="reveal" style="max-width:1000px;margin:0 auto;padding:5rem 1.5rem;">
+    <h2 class="sec-heading" style="color:#1F2937;">
+      <span class="spin-slow">✦</span> ระบบพยางค์ — วิธีสร้างคำ <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#6B7280;font-size:.85rem;margin-bottom:.75rem;">
+      แต่ละพยางค์เกาหลีประกอบจาก <strong style="color:#7C3AED;">พยัญชนะต้น + สระ + พยัญชนะท้าย (받침)</strong>
+    </p>
+    <p style="text-align:center;color:#9CA3AF;font-size:.78rem;margin-bottom:3rem;">
+      พยัญชนะท้ายอาจมีหรือไม่มีก็ได้ เช่น 아 (อา) ไม่มี받침, 한 (ฮัน) มี ㄴ เป็น받침
+    </p>
+
+    <!-- structure diagram -->
+    <div style="display:flex;justify-content:center;margin-bottom:3rem;">
+      <div style="background:#fff;border-radius:1.5rem;padding:2rem;box-shadow:0 4px 16px rgba(0,0,0,.08);border:1px solid #E9D5FF;display:inline-flex;flex-direction:column;align-items:center;gap:1rem;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center;">
+          <div style="background:#EDE9FE;border-radius:.75rem;padding:.75rem 1rem;">
+            <div class="kr" style="font-size:1.5rem;font-weight:900;color:#4C2E9E;margin-bottom:.25rem;">C</div>
+            <p style="font-size:.7rem;font-weight:700;color:#4C2E9E;">พยัญชนะต้น</p>
+            <p style="font-size:.6rem;color:#9CA3AF;">(ต้องมี / ใส่ ㅇ แทน)</p>
+          </div>
+          <div style="background:#C4B5FD;border-radius:.75rem;padding:.75rem 1rem;">
+            <div class="kr" style="font-size:1.5rem;font-weight:900;color:#2D1B69;margin-bottom:.25rem;">V</div>
+            <p style="font-size:.7rem;font-weight:700;color:#2D1B69;">สระ</p>
+            <p style="font-size:.6rem;color:#5B21B6;">(ต้องมี)</p>
+          </div>
+          <div style="background:#F3E8FF;border-radius:.75rem;padding:.75rem 1rem;">
+            <div class="kr" style="font-size:1.5rem;font-weight:900;color:#6B21A8;margin-bottom:.25rem;">C?</div>
+            <p style="font-size:.7rem;font-weight:700;color:#6B21A8;">받침</p>
+            <p style="font-size:.6rem;color:#9CA3AF;">(ไม่บังคับ)</p>
+          </div>
+        </div>
+        <p style="color:#9CA3AF;font-size:.8rem;">↓ รวมกันเป็น 1 ช่อง ↓</p>
+        <div class="kr" style="font-size:4.5rem;font-weight:900;color:#2D1B69;">가</div>
+      </div>
+    </div>
+
+    <!-- syllable examples -->
+    <div class="syl-grid">
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.25rem;border:1px solid #E9D5FF;text-align:center;">
+        <div class="kr" style="font-size:3.5rem;font-weight:900;color:#2D1B69;margin-bottom:.5rem;">한</div>
+        <div style="display:flex;justify-content:center;gap:.4rem;margin-bottom:.5rem;">
+          <span class="kr" style="background:#2D1B6918;color:#2D1B69;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅎ</span>
+          <span class="kr" style="background:#2D1B6918;color:#2D1B69;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅏ</span>
+          <span class="kr" style="background:#2D1B6918;color:#2D1B69;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㄴ</span>
+        </div>
+        <p style="font-size:.75rem;color:#6B7280;">หนึ่ง / เกาหลี</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.25rem;border:1px solid #E9D5FF;text-align:center;">
+        <div class="kr" style="font-size:3.5rem;font-weight:900;color:#5F27CD;margin-bottom:.5rem;">글</div>
+        <div style="display:flex;justify-content:center;gap:.4rem;margin-bottom:.5rem;">
+          <span class="kr" style="background:#5F27CD18;color:#5F27CD;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㄱ</span>
+          <span class="kr" style="background:#5F27CD18;color:#5F27CD;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅡ</span>
+          <span class="kr" style="background:#5F27CD18;color:#5F27CD;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㄹ</span>
+        </div>
+        <p style="font-size:.75rem;color:#6B7280;">อักษร / ตัวหนังสือ</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.25rem;border:1px solid #E9D5FF;text-align:center;">
+        <div class="kr" style="font-size:3.5rem;font-weight:900;color:#7C3AED;margin-bottom:.5rem;">집</div>
+        <div style="display:flex;justify-content:center;gap:.4rem;margin-bottom:.5rem;">
+          <span class="kr" style="background:#7C3AED18;color:#7C3AED;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅈ</span>
+          <span class="kr" style="background:#7C3AED18;color:#7C3AED;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅣ</span>
+          <span class="kr" style="background:#7C3AED18;color:#7C3AED;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅂ</span>
+        </div>
+        <p style="font-size:.75rem;color:#6B7280;">บ้าน</p>
+      </div>
+      <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.25rem;border:1px solid #E9D5FF;text-align:center;">
+        <div class="kr" style="font-size:3.5rem;font-weight:900;color:#9E7EC8;margin-bottom:.5rem;">밥</div>
+        <div style="display:flex;justify-content:center;gap:.4rem;margin-bottom:.5rem;">
+          <span class="kr" style="background:#9E7EC818;color:#9E7EC8;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅂ</span>
+          <span class="kr" style="background:#9E7EC818;color:#9E7EC8;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅏ</span>
+          <span class="kr" style="background:#9E7EC818;color:#9E7EC8;padding:.2rem .5rem;border-radius:.4rem;font-weight:900;font-size:.85rem;">ㅂ</span>
+        </div>
+        <p style="font-size:.75rem;color:#6B7280;">ข้าว</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wave-wrap" style="height:72px;background:#4C2E9E;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#EEEAE4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ALL 14 CONSONANTS ══════════════════════════════ -->
+<section style="background:#4C2E9E;">
+  <div class="reveal" style="max-width:1000px;margin:0 auto;padding:5rem 1.5rem;">
+    <h2 class="sec-heading" style="color:#fff;">
+      <span class="spin-slow">✦</span> พยัญชนะครบทั้ง 14 ตัว <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#C4B5FD;font-size:.85rem;margin-bottom:1rem;">แบ่งเป็น Basic (ต้นแบบ) และ Aspirated (เติมลม / ขีดเพิ่ม)</p>
+    <div style="display:flex;justify-content:center;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap;">
+      <span style="background:#ffffff22;color:#EDE9FE;padding:.3rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;">⬛ Basic — ต้นแบบ</span>
+      <span style="background:#A78BFA44;color:#DDD6FE;padding:.3rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;">🔆 Aspirated — พ่นลม</span>
+    </div>
+    <div class="con-grid" id="all-con-grid"></div>
+  </div>
+
+  <div class="wave-wrap" style="height:72px;background:#EEEAE4;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#4C2E9E"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ALL 21 VOWELS ══════════════════════════════ -->
+<section style="background:#EEEAE4;">
+  <div class="reveal" style="max-width:1000px;margin:0 auto;padding:5rem 1.5rem;">
+    <h2 class="sec-heading" style="color:#1F2937;">
+      <span class="spin-slow">✦</span> สระครบทั้ง 21 ตัว <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#6B7280;font-size:.85rem;margin-bottom:1rem;">
+      สร้างจาก 3 เส้นพื้นฐาน <code style="color:#7C3AED;font-weight:700;">· — |</code> ผสมกันเป็นสระทุกตัว
+    </p>
+    <div style="display:flex;justify-content:center;gap:.75rem;margin-bottom:2.5rem;flex-wrap:wrap;">
+      <span style="background:#EDE9FE;color:#4C2E9E;padding:.3rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;">Basic</span>
+      <span style="background:#DDD6FE;color:#2D1B69;padding:.3rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;">Double (ยาวขึ้น)</span>
+      <span style="background:#F3E8FF;color:#6B21A8;padding:.3rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;">Compound (ผสม)</span>
+    </div>
+    <div class="vow-grid" id="all-vow-grid"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ HISTORY ══════════════════════════════ -->
+<section style="background:#2D1B69;">
+  <div style="height:72px;background:#2D1B69;position:relative;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#EEEAE4"/>
+    </svg>
+  </div>
+
+  <div class="reveal" style="max-width:700px;margin:0 auto;padding:1rem 1.5rem 5rem;">
+    <h2 class="sec-heading" style="color:#fff;">
+      <span class="spin-slow">✦</span> ประวัติ 한글 — จากแนวคิดสู่โลก <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#C4B5FD;font-size:.85rem;margin-bottom:3rem;">
+      UNESCO ยกย่องฮันกึลว่าเป็นอักษรที่มีหลักวิทยาศาสตร์ที่สุดในโลก
+    </p>
+
+    <div style="display:flex;flex-direction:column;" id="history-tl"></div>
+  </div>
+
+  <div class="wave-wrap" style="height:72px;background:#EEEAE4;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#2D1B69"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ COMMON GROUND ══════════════════════════════ -->
+<section style="background:#EEEAE4;">
+  <div class="reveal" style="max-width:900px;margin:0 auto;padding:5rem 1.5rem;">
+    <h2 class="sec-heading" style="color:#1F2937;">
+      <span class="spin-slow">✦</span> Our Common Ground <span class="spin-slow" style="animation-delay:.4s;">✦</span>
+    </h2>
+    <p style="text-align:center;color:#6B7280;font-size:.85rem;margin-bottom:3rem;">ความชอบที่มีร่วมกัน ทำให้บ้านนี้อบอุ่น</p>
+    <div class="cg-grid" id="common-grid"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ BEYOND YWC ══════════════════════════════ -->
+<section style="background:#4C2E9E;">
+  <div style="height:72px;background:#4C2E9E;position:relative;">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+      <path d="M0,36 C300,72 600,0 900,36 C1050,54 1150,20 1200,36 L1200,0 L0,0 Z" fill="#EEEAE4"/>
+    </svg>
+  </div>
+
+  <div class="reveal" style="max-width:700px;margin:0 auto;padding:1rem 1.5rem 5rem;text-align:center;">
+    <div style="font-size:3.5rem;margin-bottom:1.5rem;">🏡</div>
+    <h2 style="font-size:2rem;font-weight:900;color:#fff;margin-bottom:1rem;">Beyond YWC</h2>
+    <p style="color:#C4B5FD;line-height:1.8;margin-bottom:2.5rem;">
+      ต่างสาขา ต่างพื้นที่ ต่างความชอบ — แต่เราเชื่อว่าความทรงจำที่ดีในค่ายจะทำให้เรายังคุย
+      ยังเม้ามอย ยังซัปพอร์ตกัน แม้จะแยกย้ายกันไปแล้ว 🤝
+    </p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-bottom:3rem;" id="beyond-members"></div>
+    <div class="kr" style="font-size:4rem;font-weight:900;color:#C4B5FD;">한글 🏡</div>
+  </div>
+
+  <!-- rainbow bottom -->
+  <div style="display:flex;height:16px;">
+    <div style="flex:1;background:#FF6B6B;"></div>
+    <div style="flex:1;background:#FF9F43;"></div>
+    <div style="flex:1;background:#FECA57;"></div>
+    <div style="flex:1;background:#1DD1A1;"></div>
+    <div style="flex:1;background:#0ABDE3;"></div>
+    <div style="flex:1;background:#5F27CD;"></div>
+    <div style="flex:1;background:#FF9FF3;"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ JS DATA + RENDER ══════════════════════════════ -->
+<script>
+/* ── data ── */
+const members = [
+  { emoji:"🎸", name:"ก๊าด",   branch:"Content",     color:"#7C3AED", bg:"#F3EEFF",
+    bio:"สายดนตรีและกีฬา รักอิสระ ชอบฟังเพลง ร้องเพลง เล่นดนตรี ออกกำลังกาย และดูบอล ถ้าได้ทำงานที่ชอบก็ทำได้ทั้งวันทั้งคืน",
+    char:"가", meaning:"ก — เสียงแรก เปิดทุกอย่าง" },
+  { emoji:"🎬", name:"เอ็ม",   branch:"Content",     color:"#5F27CD", bg:"#EDE9FE",
+    bio:"สายดูหนังและตีความ ชอบอ่านบทละคร สนใจการเขียนบทความ อินโทรเวิร์ตที่อยากเปิดรับ Connection ใหม่ ๆ โรงหนังคือบ้านหลังที่สอง",
+    char:"말", meaning:"말 — คำพูด เรื่องราว" },
+  { emoji:"🎨", name:"ยีนส์",  branch:"Design",      color:"#FF6B9D", bg:"#FFF0F9",
+    bio:"สายครีเอทีฟที่ชอบแมวและเลขแปด อยากทำงานกับคนเก่ง ๆ ในบรรยากาศสนุก ไม่กดดัน เพิ่งเคยเข้าค่ายลักษณะนี้ครั้งแรก",
+    char:"빛", meaning:"빛 — แสง ความสร้างสรรค์" },
+  { emoji:"🎮", name:"ภูกันต์", branch:"Design",      color:"#48DBAF", bg:"#EDFFF9",
+    bio:"สายอนิเมะ หมาโกลเด้น และวอลเลย์บอล อยากให้บ้านมีฟีลเหมือนนั่งเม้ามอยกับเพื่อนสนิท ความสามารถพิเศษ: นอนได้ตลอดเวลา 55555",
+    char:"꿈", meaning:"꿈 — ความฝัน จินตนาการ" },
+  { emoji:"🐈", name:"แบม",    branch:"Programming", color:"#0ABDE3", bg:"#E0FBFF",
+    bio:"ทาสแมวผู้ชอบฟังเพลงเศร้าและดูการ์ตูน มีเอกลักษณ์เรื่องการพูดและการพิมพ์ ชอบหาอะไรใหม่ ๆ ทำจนตารางชีวิตแน่นเหมือนคนดัง",
+    char:"별", meaning:"별 — ดาว เอกลักษณ์" },
+  { emoji:"🌱", name:"มอธ",    branch:"Marketing",   color:"#10AC84", bg:"#EDFFF8",
+    bio:"สาย Positive Energy ชอบรับฟัง ให้กำลังใจ ซัปพอร์ตเพื่อน ๆ ชอบฟิตเนส อ่านหนังสือ เล่นเกมและบอร์ดเกม เหตุผลหลักที่มาค่ายคืออยากเที่ยว 55555",
+    char:"힘", meaning:"힘 — พลัง กำลังใจ" },
+  { emoji:"🍫", name:"ปันปัน", branch:"Marketing",   color:"#C0892B", bg:"#FFF8EC",
+    bio:"สายชิลจาก Fudan University, Shanghai ชอบช็อกโกแลต คอนเสิร์ต และการนอน มีความสามารถด้านการเล่นมุกตลกแม้จะอยู่ต่างภาษา",
+    char:"쉼", meaning:"쉼 — การพักผ่อน ความสงบ" },
+  { emoji:"🧠", name:"เชฟวี่", branch:"Programming", color:"#9B59B6", bg:"#F5EEFF",
+    bio:"สายเนิร์ด ชอบปรัชญา แมว หนัง อนิเมะ และยิม มีไอเดียเป็นพันอย่างในหนึ่งวัน INTP 5w4 พร้อมคุยเรื่อง MBTI",
+    char:"생", meaning:"생 — ชีวิต ความคิด" },
+];
+
+const branchBg = { Content:"#EDE9FE", Design:"#FFE6F7", Programming:"#E0F8FF", Marketing:"#E0FFF5" };
+const branchTx = { Content:"#5B21B6", Design:"#A8296E", Programming:"#0369A1", Marketing:"#047857" };
+
+const allConsonants = [
+  {g:"ㄱ",name:"기역",thai:"ก (เพดานอ่อน)",   type:"basic"},
+  {g:"ㄴ",name:"니은",thai:"น (ปุ่มเหงือก)",  type:"basic"},
+  {g:"ㄷ",name:"디귿",thai:"ด (ปุ่มเหงือก)",  type:"basic"},
+  {g:"ㄹ",name:"리을",thai:"ล/ร",             type:"basic"},
+  {g:"ㅁ",name:"미음",thai:"ม (ริมฝีปาก)",    type:"basic"},
+  {g:"ㅂ",name:"비읍",thai:"บ (ริมฝีปาก)",    type:"basic"},
+  {g:"ㅅ",name:"시옷",thai:"ซ (ฟัน)",         type:"basic"},
+  {g:"ㅇ",name:"이응",thai:"— / ง (คอ)",      type:"basic"},
+  {g:"ㅈ",name:"지읒",thai:"จ (เพดาน)",        type:"basic"},
+  {g:"ㅊ",name:"치읓",thai:"ช (พ่นลม)",       type:"aspirated"},
+  {g:"ㅋ",name:"키읔",thai:"ค (พ่นลม)",       type:"aspirated"},
+  {g:"ㅌ",name:"티읕",thai:"ท (พ่นลม)",       type:"aspirated"},
+  {g:"ㅍ",name:"피읖",thai:"พ (พ่นลม)",       type:"aspirated"},
+  {g:"ㅎ",name:"히읗",thai:"ฮ (ลำคอ)",       type:"aspirated"},
+];
+
+const allVowels = [
+  {g:"ㅏ",thai:"อา",  formula:"| + ·",   group:"basic"},
+  {g:"ㅓ",thai:"ออ",  formula:"· + |",   group:"basic"},
+  {g:"ㅗ",thai:"โอ",  formula:"· + —",   group:"basic"},
+  {g:"ㅜ",thai:"อู",  formula:"— + ·",   group:"basic"},
+  {g:"ㅡ",thai:"อึ",  formula:"—",       group:"basic"},
+  {g:"ㅣ",thai:"อี",  formula:"|",       group:"basic"},
+  {g:"ㅑ",thai:"ยา",  formula:"| + ··",  group:"double"},
+  {g:"ㅕ",thai:"ยอ",  formula:"·· + |",  group:"double"},
+  {g:"ㅛ",thai:"โย",  formula:"·· + —",  group:"double"},
+  {g:"ㅠ",thai:"ยู",  formula:"— + ··",  group:"double"},
+  {g:"ㅐ",thai:"แอ",  formula:"ㅏ+ㅣ",   group:"compound"},
+  {g:"ㅔ",thai:"เอ",  formula:"ㅓ+ㅣ",   group:"compound"},
+  {g:"ㅒ",thai:"แย",  formula:"ㅑ+ㅣ",   group:"compound"},
+  {g:"ㅖ",thai:"เย",  formula:"ㅕ+ㅣ",   group:"compound"},
+  {g:"ㅘ",thai:"วา",  formula:"ㅗ+ㅏ",   group:"compound"},
+  {g:"ㅚ",thai:"เวอ", formula:"ㅗ+ㅣ",   group:"compound"},
+  {g:"ㅙ",thai:"แว",  formula:"ㅗ+ㅐ",   group:"compound"},
+  {g:"ㅝ",thai:"วอ",  formula:"ㅜ+ㅓ",   group:"compound"},
+  {g:"ㅞ",thai:"เว",  formula:"ㅜ+ㅔ",   group:"compound"},
+  {g:"ㅟ",thai:"วี",  formula:"ㅜ+ㅣ",   group:"compound"},
+  {g:"ㅢ",thai:"อึย", formula:"ㅡ+ㅣ",   group:"compound"},
+];
+
+const history = [
+  {year:"1397", event:"พระเจ้าเซจงประสูติ",             detail:"กษัตริย์องค์ที่ 4 แห่งราชวงศ์โชซอน ผู้ทรงสร้างฮันกึล",                        icon:"👑"},
+  {year:"1443", event:"สร้าง 훈민정음",                  detail:"ทรงสร้างอักษรฮันกึลเสร็จสมบูรณ์ 28 ตัว พร้อม Hall of Worthies",                icon:"✍️"},
+  {year:"1446", event:"ประกาศใช้อย่างเป็นทางการ",       detail:"เผยแพร่ 훈민정음 แก่ประชาชน พร้อมคู่มือการออกเสียง",                           icon:"📜"},
+  {year:"1894", event:"ประกาศใช้ในราชการ",              detail:"รัฐบาลโชซอนประกาศให้ฮันกึลเป็นอักษรทางการ",                                   icon:"🏛️"},
+  {year:"1945", event:"มาตรฐานหลังอิสรภาพ",             detail:"เกาหลีใต้มาตรฐานการสะกดคำและระบบอักษรสมัยใหม่",                              icon:"🇰🇷"},
+  {year:"ปัจจุบัน", event:"อักษรวิทยาศาสตร์ที่สุดในโลก", detail:"UNESCO ยกย่อง ฮันกึลออกแบบตามหลักสัทศาสตร์อย่างสมบูรณ์แบบ",                   icon:"🌍"},
+];
+
+const commonGrounds = [
+  {icon:"🐈", label:"แมว",               who:"ยีนส์ · แบม · เชฟวี่", note:"บ้านนี้ต้องมีแมวอย่างน้อย 3 ตัว"},
+  {icon:"🎬", label:"หนัง / ซีรีส์",    who:"เอ็ม · เชฟวี่ · ภูกันต์", note:"โรงหนังคือบ้านหลังที่สอง"},
+  {icon:"🎵", label:"เพลง",              who:"ก๊าด · แบม · ปันปัน", note:"เปิดเพลงได้ตลอด 24 ชม."},
+  {icon:"🎮", label:"เกม / บอร์ดเกม",   who:"ภูกันต์ · มอธ", note:"Game night ทุกสัปดาห์"},
+  {icon:"💪", label:"ออกกำลังกาย",       who:"ก๊าด · มอธ · เชฟวี่", note:"ตี 6 gym แล้วเม้ามอยต่อ"},
+  {icon:"😴", label:"นอน (อย่างจริงจัง)", who:"ภูกันต์ · ปันปัน · ทุกคน", note:"นอนได้ตลอดเวลา 55555"},
+];
+
+/* ── render members ── */
+const mgEl = document.getElementById('member-grid');
+members.forEach(m => {
+  mgEl.innerHTML += `
+  <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;border:2px solid ${m.color}44;display:flex;flex-direction:column;gap:.75rem;">
+    <span style="align-self:flex-start;font-size:.7rem;font-weight:700;padding:.25rem .75rem;border-radius:999px;background:${branchBg[m.branch]};color:${branchTx[m.branch]};">${m.branch}</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:.5rem;">
+        <span style="font-size:2rem;">${m.emoji}</span>
+        <span style="font-size:1.2rem;font-weight:900;color:${m.color};">${m.name}</span>
+      </div>
+      <span class="kr" style="font-size:2.5rem;font-weight:900;opacity:.18;color:${m.color};">${m.char}</span>
+    </div>
+    <p style="font-size:.75rem;color:#4B5563;line-height:1.6;flex:1;">${m.bio}</p>
+    <div style="border-radius:.75rem;padding:.5rem .75rem;background:${m.color}18;border:1.5px dashed ${m.color}44;">
+      <span class="kr" style="font-weight:900;margin-right:.4rem;color:${m.color};">${m.char}</span>
+      <span style="font-size:.72rem;color:#6B7280;">${m.meaning}</span>
+    </div>
+  </div>`;
+});
+
+/* ── render all consonants ── */
+const acEl = document.getElementById('all-con-grid');
+allConsonants.forEach(c => {
+  const asp = c.type === 'aspirated';
+  acEl.innerHTML += `
+  <div class="card-hover" style="border-radius:1rem;padding:.75rem;text-align:center;background:${asp?'#A78BFA22':'#fff'};border:1.5px solid ${asp?'#A78BFA55':'#E9D5FF'};">
+    <div class="kr" style="font-size:2.2rem;font-weight:900;margin-bottom:.25rem;color:${asp?'#C4B5FD':'#2D1B69'};">${c.g}</div>
+    <p class="kr" style="font-size:.65rem;font-weight:700;color:${asp?'#DDD6FE':'#2D1B69'};">${c.name}</p>
+    <p style="font-size:.6rem;margin-top:.15rem;color:${asp?'#A78BFA':'#6B7280'};">${c.thai}</p>
+  </div>`;
+});
+
+/* ── render all vowels ── */
+const avEl = document.getElementById('all-vow-grid');
+allVowels.forEach(v => {
+  const pal = v.group === 'basic'
+    ? {bg:'#fff',    border:'#C4B5FD', glyph:'#2D1B69', sub:'#9E7EC8'}
+    : v.group === 'double'
+    ? {bg:'#F5F3FF', border:'#A78BFA', glyph:'#4C2E9E', sub:'#7C3AED'}
+    : {bg:'#EDE9FE', border:'#7C3AED', glyph:'#2D1B69', sub:'#5F27CD'};
+  avEl.innerHTML += `
+  <div class="card-hover" style="border-radius:1rem;padding:.75rem;text-align:center;background:${pal.bg};border:1.5px solid ${pal.border}66;">
+    <div class="kr" style="font-size:2.2rem;font-weight:900;margin-bottom:.25rem;color:${pal.glyph};">${v.g}</div>
+    <p style="font-size:.65rem;font-weight:700;color:${pal.glyph};">${v.thai}</p>
+    <p style="font-size:.6rem;margin-top:.15rem;font-family:monospace;color:${pal.sub};">${v.formula}</p>
+  </div>`;
+});
+
+/* ── render history timeline ── */
+const htEl = document.getElementById('history-tl');
+history.forEach((h, i) => {
+  htEl.innerHTML += `
+  <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+    <div style="display:flex;flex-direction:column;align-items:center;padding-top:.25rem;">
+      <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:#ffffff22;border:2px solid #A78BFA;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">${h.icon}</div>
+      ${i < history.length - 1 ? '<div class="tl-line"></div>' : ''}
+    </div>
+    <div style="padding-bottom:2rem;">
+      <p style="font-size:.68rem;font-weight:900;color:#A78BFA;letter-spacing:.12em;margin-bottom:.25rem;">${h.year}</p>
+      <p style="font-weight:900;color:#fff;margin-bottom:.25rem;">${h.event}</p>
+      <p style="font-size:.82rem;color:#C4B5FD;line-height:1.6;">${h.detail}</p>
+    </div>
+  </div>`;
+});
+
+/* ── render common ground ── */
+const cgEl = document.getElementById('common-grid');
+commonGrounds.forEach(c => {
+  cgEl.innerHTML += `
+  <div class="card-hover" style="background:#fff;border-radius:1rem;padding:1.5rem;border:1px solid #E9D5FF;">
+    <div style="font-size:2.5rem;margin-bottom:.75rem;">${c.icon}</div>
+    <p style="font-weight:900;color:#3B1A8A;margin-bottom:.25rem;">${c.label}</p>
+    <p style="font-size:.72rem;color:#A78BFA;font-weight:700;margin-bottom:.5rem;">${c.who}</p>
+    <p style="font-size:.78rem;color:#6B7280;">${c.note}</p>
+  </div>`;
+});
+
+/* ── render beyond members ── */
+const bmEl = document.getElementById('beyond-members');
+members.forEach((m, i) => {
+  const pill = document.createElement('div');
+  pill.style.cssText = `background:${m.color}33;color:${m.color};border:1.5px solid ${m.color}66;border-radius:999px;padding:.4rem 1rem;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:.4rem;animation:float 3.5s ease-in-out infinite;animation-delay:${i*0.2}s;`;
+  pill.textContent = `${m.emoji} ${m.name}`;
+  bmEl.appendChild(pill);
+});
+
+/* ── IntersectionObserver reveal ── */
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
